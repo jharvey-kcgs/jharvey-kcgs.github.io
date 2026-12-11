@@ -3,7 +3,6 @@ layout: app
 app: cooking-base
 title: Cooking Base Support
 permalink: /cooking-base/support/
-noindex: true   # remove this line on launch day
 ---
 
 ## Contact

@@ -3,7 +3,6 @@ layout: app
 app: cooking-base
 title: Cooking Base Privacy Policy
 permalink: /cooking-base/privacy/
-noindex: true   # remove this line on launch day
 ---
 
 # Privacy Policy for Cooking Base

@@ -32,7 +32,7 @@
 - slug: cooking-base
   name: Cooking Base
   pitch: "A private cookbook: import, scale, cook, and plan dinners. No account, no tracking."
-  status: hidden       # change to "live" and add store_url on launch day
+  status: soon         # change to "live" and add store_url on launch day
   store_url: ""
   icon: /assets/apps/cooking-base/icon.png
 
