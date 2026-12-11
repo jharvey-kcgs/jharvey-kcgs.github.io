@@ -10,10 +10,10 @@
 
 - slug: league-base
   name: League Base
-  pitch: "TODO: one-line pitch"
+  pitch: "Rosters, brackets, and Worlds for every League of Legends esports region."
   status: live
   store_url: ""        # TODO: App Store link
-  icon: ""             # e.g. /assets/apps/league-base/icon.png
+  icon: /assets/apps/league-base/icon.png
 
 - slug: media-base
   name: Media Base
