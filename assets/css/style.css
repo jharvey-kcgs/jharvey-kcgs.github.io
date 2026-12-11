@@ -17,11 +17,17 @@
 html { -webkit-text-size-adjust: 100%; }
 
 body {
+  position: relative;
   margin: 0;
   background: var(--bg);
   color: var(--text);
   font-family: var(--font-body);
   line-height: 1.6;
+}
+
+body::before {
+  content: ""; position: absolute; top: 0; left: 0; right: 0; height: 560px; z-index: -1; pointer-events: none;
+  background: radial-gradient(60% 100% at 18% 0%, color-mix(in srgb, var(--accent) 14%, transparent), transparent 72%);
 }
 
 a { color: var(--accent); }
@@ -87,12 +93,8 @@ h2.section-title { margin: 3rem 0 1rem; font-size: 1.5rem; }
 .card .app-icon, .card .app-icon-fallback { width: 60px; height: 60px; font-size: 1.6rem; }
 
 /* ---------- App page hero ---------- */
-.hero { position: relative; margin: 0 -22px; padding: 0 22px; }
+.hero { position: relative; }
 .hero-full { padding-top: 40px; padding-bottom: 28px; }
-.hero-full::before {
-  content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
-  background: radial-gradient(70% 90% at 15% 0%, color-mix(in srgb, var(--accent) 16%, transparent), transparent 70%);
-}
 .hero-compact { padding-top: 18px; padding-bottom: 4px; }
 
 .hero-inner { display: flex; gap: 28px; align-items: center; flex-wrap: wrap; }
@@ -165,7 +167,7 @@ section h2 { font-size: 1.6rem; margin: 2.6rem 0 1rem; }
 .content li { margin: .35rem 0; }
 .content strong { font-weight: 700; }
 .content img { max-width: 100%; border-radius: 12px; }
-.fine { color: var(--muted); font-size: .88rem; max-width: 70ch; }
+.content p.fine, .fine { color: var(--muted); font-size: .88rem; max-width: 70ch; }
 
 @media (max-width: 560px) {
   .hero-inner { gap: 18px; }
@@ -174,3 +176,6 @@ section h2 { font-size: 1.6rem; margin: 2.6rem 0 1rem; }
   .facts div:last-child { border-bottom: 0; }
   .shots img { height: 380px; }
 }
+
+/* Light chip so a dark logo (BoardGameGeek) stays legible on dark themes */
+.content img.bgg { background: #f4f4f6; padding: 12px 18px; border-radius: 12px; width: 210px; height: auto; display: inline-block; }

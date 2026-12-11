@@ -1,19 +1,21 @@
 <!DOCTYPE html>
 <html lang="en">
-{% assign app = site.data.apps | where: "slug", page.app | first %}
-{% assign t = app.theme %}
+{% if page.app %}{% assign app = site.data.apps | where: "slug", page.app | first %}{% assign t = app.theme %}{% endif %}
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   {% if app %}
-    {% assign page_title = app.name | append: " | " | append: site.title %}
     {% assign page_desc = app.pitch %}
   {% else %}
-    {% assign page_title = site.title %}
     {% assign page_desc = site.description %}
   {% endif %}
-  {% if page.title and app == nil %}{% assign page_title = page.title | append: " | " | append: site.title %}{% endif %}
-  {% if app and page.hero != "full" and page.title %}{% assign page_title = page.title | append: " | " | append: site.title %}{% endif %}
+  {% if app and page.hero == "full" %}
+    {% assign page_title = app.name | append: " | " | append: site.title %}
+  {% elsif page.title and page.title != "Home" %}
+    {% assign page_title = page.title | append: " | " | append: site.title %}
+  {% else %}
+    {% assign page_title = site.title %}
+  {% endif %}
   <title>{{ page_title }}</title>
   <meta name="description" content="{{ page_desc }}">
   <meta property="og:type" content="website">
@@ -24,11 +26,11 @@
   <meta name="twitter:card" content="summary">
   {% if t.bg %}<meta name="theme-color" content="{{ t.bg }}">{% else %}<meta name="theme-color" content="#0B0F1A">{% endif %}
   {% if page.noindex %}<meta name="robots" content="noindex">{% endif %}
-  <link rel="icon" href="{{ app.icon | default: '/assets/favicon.png' | relative_url }}">
+  {% if app.icon and app.icon != "" %}<link rel="icon" href="{{ app.icon | relative_url }}">{% endif %}
   {% if t.font.family %}
   <style>
     @font-face { font-family: "{{ t.font.family }}"; font-weight: 400; font-display: swap; src: url("{{ t.font.regular | relative_url }}") format("truetype"); }
-    @font-face { font-family: "{{ t.font.family }}"; font-weight: 600; font-display: swap; src: url("{{ t.font.semibold | relative_url }}") format("truetype"); }
+    {% if t.font.semibold %}@font-face { font-family: "{{ t.font.family }}"; font-weight: 600; font-display: swap; src: url("{{ t.font.semibold | relative_url }}") format("truetype"); }{% endif %}
     @font-face { font-family: "{{ t.font.family }}"; font-weight: 700; font-display: swap; src: url("{{ t.font.bold | relative_url }}") format("truetype"); }
   </style>
   {% endif %}

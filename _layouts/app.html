@@ -33,6 +33,7 @@ layout: default
 <dl class="facts">
   {% if app.platform %}<div><dt>Available on</dt><dd>{{ app.platform }}</dd></div>{% endif %}
   {% if app.category %}<div><dt>Category</dt><dd>{{ app.category }}</dd></div>{% endif %}
+  {% if app.price %}<div><dt>Price</dt><dd>{{ app.price }}</dd></div>{% endif %}
   {% if app.privacy_label %}<div><dt>App Privacy</dt><dd>{{ app.privacy_label }}</dd></div>{% endif %}
 </dl>
 {% endif %}

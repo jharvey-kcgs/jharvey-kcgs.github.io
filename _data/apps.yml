@@ -6,7 +6,7 @@
 #   hidden -> page exists but is NOT listed on the home page
 #
 # icon:        path under /assets/apps/<slug>/ (blank = letter tile)
-# platform / category / privacy_label: shown in the facts strip on the app page
+# platform / category / price / privacy_label: shown in the facts strip on the app page
 # screenshots: list of image paths under /assets/apps/<slug>/ (blank = no section)
 # card_accent: optional colour for this app's card on the home page (defaults to theme.accent)
 # theme:       colours taken from the app icon; font is optional
@@ -41,10 +41,25 @@
 
 - slug: media-base
   name: Media Base
-  pitch: "TODO: one-line pitch"
+  pitch: "Catalog your books, movies, TV, anime, vinyl, and board games in one place."
   status: live
   store_url: "https://apps.apple.com/us/app/media-base-collection-tracker/id6809957669"
-  icon: ""
+  icon: /assets/apps/media-base/icon.png
+  platform: iPhone
+  category: Entertainment
+  price: Free
+  # privacy_label: left out on purpose until the App Privacy answer is final (see notes)
+  privacy_note: "No account, no ads, no tracking. Your collection stays on your device. Titles and barcodes you search are sent to public lookup services, and nothing else."
+  screenshots: []
+  theme:
+    bg: "#05080D"
+    surface: "#0D1420"
+    border: "#1B2A40"
+    text: "#EEF3F9"
+    muted: "#8EA0B5"
+    accent: "#2B9CFF"
+    on_accent: "#04111F"
+    display_font: "'JetBrains Mono', ui-monospace, 'SF Mono', Menlo, Consolas, monospace"
 
 - slug: home-base
   name: Home Base
