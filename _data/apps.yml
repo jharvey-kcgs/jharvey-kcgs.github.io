@@ -8,6 +8,7 @@
 # icon:        path under /assets/apps/<slug>/ (blank = letter tile)
 # platform / category / privacy_label: shown in the facts strip on the app page
 # screenshots: list of image paths under /assets/apps/<slug>/ (blank = no section)
+# card_accent: optional colour for this app's card on the home page (defaults to theme.accent)
 # theme:       colours taken from the app icon; font is optional
 #   bg, surface, border, text, muted, accent, on_accent
 #   font: family name + files under /assets/apps/<slug>/fonts/ (optional)
@@ -17,7 +18,7 @@
   name: League Base
   pitch: "Rosters, brackets, and Worlds for every League of Legends esports region."
   status: live
-  store_url: ""        # TODO: App Store link
+  store_url: "https://apps.apple.com/us/app/my-league-base/id6799197461"
   icon: /assets/apps/league-base/icon.png
   platform: iPhone
   category: Sports
@@ -42,14 +43,14 @@
   name: Media Base
   pitch: "TODO: one-line pitch"
   status: live
-  store_url: ""        # TODO: App Store link
+  store_url: "https://apps.apple.com/us/app/media-base-collection-tracker/id6809957669"
   icon: ""
 
 - slug: home-base
   name: Home Base
   pitch: "TODO: one-line pitch"
   status: live
-  store_url: ""        # TODO: App Store link
+  store_url: "https://apps.apple.com/us/app/home-base-plans-habits/id6799312259"
   icon: ""
 
 - slug: cooking-base
@@ -62,6 +63,7 @@
   category: Food & Drink
   privacy_label: Data Not Collected
   privacy_note: "No account, no ads, no tracking. Your recipes and meal plans never leave your device."
+  card_accent: "#E8E0C8"   # accent used for this card on the dark home page
   screenshots: []
   theme:
     bg: "#F3EBD8"
