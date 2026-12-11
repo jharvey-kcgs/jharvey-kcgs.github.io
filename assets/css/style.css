@@ -38,9 +38,9 @@ h1, h2, h3, .brand, .back, .button, .app-nav a, .facts dt, .hero-name, .badge {
 }
 h1, h2, h3 { line-height: 1.15; letter-spacing: -0.01em; }
 
-.wrap { max-width: 920px; margin: 0 auto; padding: 8px 22px 72px; }
-.site-header { max-width: 920px; margin: 0 auto; padding: 22px 22px 6px; }
-.site-footer { max-width: 920px; margin: 0 auto; padding: 28px 22px 40px; color: var(--muted); font-size: .9rem; border-top: 1px solid var(--border); }
+.wrap { max-width: 1040px; margin: 0 auto; padding: 8px 22px 72px; }
+.site-header { max-width: 1040px; margin: 0 auto; padding: 22px 22px 6px; }
+.site-footer { max-width: 1040px; margin: 0 auto; padding: 28px 22px 40px; color: var(--muted); font-size: .9rem; border-top: 1px solid var(--border); }
 .site-footer p { margin: 0; }
 
 .brand, .back { color: var(--text); font-weight: 700; text-decoration: none; letter-spacing: .02em; }
@@ -148,9 +148,11 @@ section h2 { font-size: 1.6rem; margin: 2.6rem 0 1rem; }
 .feature h3::before { content: ""; display: block; width: 28px; height: 3px; border-radius: 2px; background: var(--accent); margin-bottom: 12px; }
 .feature p { margin: 0; color: var(--muted); font-size: .98rem; }
 
-.shots { display: flex; gap: 16px; list-style: none; margin: 0 -22px; padding: 4px 22px 14px; overflow-x: auto; scroll-snap-type: x mandatory; }
+.shots { display: flex; gap: 16px; list-style: none; margin: 0 -22px; padding: 4px 22px 14px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-left: 22px; }
 .shots li { flex: none; scroll-snap-align: start; }
-.shots img { height: 440px; width: auto; border-radius: 28px; border: 1px solid var(--border); box-shadow: 0 12px 32px rgba(0,0,0,.25); display: block; }
+.shots figure { margin: 0; }
+.shots figcaption { margin: 12px 4px 0; max-width: 185px; color: var(--muted); font-size: .88rem; line-height: 1.35; }
+.shots img { height: 400px; width: auto; border-radius: 28px; border: 1px solid var(--border); box-shadow: 0 12px 32px rgba(0,0,0,.25); display: block; }
 
 .callout { margin-top: 2.6rem; padding: 26px 28px; border: 1px solid var(--border); border-left: 4px solid var(--accent); border-radius: var(--radius); background: var(--surface); }
 .callout h2 { margin: 0 0 8px; font-size: 1.3rem; }
@@ -174,7 +176,7 @@ section h2 { font-size: 1.6rem; margin: 2.6rem 0 1rem; }
   .hero-icon { width: 104px; height: 104px; }
   .facts div { border-right: 0; border-bottom: 1px solid var(--border); }
   .facts div:last-child { border-bottom: 0; }
-  .shots img { height: 380px; }
+  .shots img { height: 360px; }
 }
 
 /* Light chip so a dark logo (BoardGameGeek) stays legible on dark themes */

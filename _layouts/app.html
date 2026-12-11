@@ -55,7 +55,13 @@ layout: default
     <h2>Screenshots</h2>
     <ul class="shots">
       {% for shot in app.screenshots %}
-        <li><img src="{{ shot | relative_url }}" alt="{{ app.name }} screenshot {{ forloop.index }}" loading="lazy"></li>
+        {% assign shot_src = shot.src | default: shot %}
+        <li>
+          <figure>
+            <img src="{{ shot_src | relative_url }}" alt="{{ shot.caption | default: app.name | append: ' screenshot' }}" loading="lazy">
+            {% if shot.caption %}<figcaption>{{ shot.caption }}</figcaption>{% endif %}
+          </figure>
+        </li>
       {% endfor %}
     </ul>
   </section>

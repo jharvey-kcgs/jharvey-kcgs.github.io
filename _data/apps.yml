@@ -7,7 +7,7 @@
 #
 # icon:        path under /assets/apps/<slug>/ (blank = letter tile)
 # platform / category / price / privacy_label: shown in the facts strip on the app page
-# screenshots: list of image paths under /assets/apps/<slug>/ (blank = no section)
+# screenshots: list of {src, caption} (or plain paths) under /assets/apps/<slug>/ (empty = no section)
 # card_accent: optional colour for this app's card on the home page (defaults to theme.accent)
 # theme:       colours taken from the app icon; font is optional
 #   bg, surface, border, text, muted, accent, on_accent
@@ -24,7 +24,15 @@
   category: Sports
   privacy_label: Data Not Collected
   privacy_note: "No account, no ads, no tracking. Your favorite team and theme stay on your device."
-  screenshots: []      # e.g. - /assets/apps/league-base/shot-1.png
+  screenshots:
+    - src: /assets/apps/league-base/shot-1.png
+      caption: "Every region, with schedules and teams"
+    - src: /assets/apps/league-base/shot-2.png
+      caption: "Worlds brackets and the champion spotlight"
+    - src: /assets/apps/league-base/shot-3.png
+      caption: "Pick a favorite team and the app recolors"
+    - src: /assets/apps/league-base/shot-4.png
+      caption: "Choose light or dark mode"
   theme:
     bg: "#07111D"
     surface: "#0F2237"
@@ -50,7 +58,17 @@
   price: Free
   # privacy_label: left out on purpose until the App Privacy answer is final (see notes)
   privacy_note: "No account, no ads, no tracking. Your collection stays on your device. Titles and barcodes you search are sent to public lookup services, and nothing else."
-  screenshots: []
+  screenshots:
+    - src: /assets/apps/media-base/shot-1.png
+      caption: "Your whole collection on one Home screen"
+    - src: /assets/apps/media-base/shot-2.png
+      caption: "Scan a barcode and details fill in"
+    - src: /assets/apps/media-base/shot-3.png
+      caption: "Rate, review, and see where to watch"
+    - src: /assets/apps/media-base/shot-4.png
+      caption: "Theme colors and text size"
+    - src: /assets/apps/media-base/shot-5.png
+      caption: "Back up and restore your data"
   theme:
     bg: "#05080D"
     surface: "#0D1420"
@@ -71,7 +89,17 @@
   category: Productivity
   privacy_label: Data Not Collected
   privacy_note: "No account, no ads, no tracking, and no network connection. Everything stays on your device."
-  screenshots: []
+  screenshots:
+    - src: /assets/apps/home-base/shot-1.png
+      caption: "Your day on one Home screen"
+    - src: /assets/apps/home-base/shot-2.png
+      caption: "Track habits with sliders or yes/no"
+    - src: /assets/apps/home-base/shot-3.png
+      caption: "Events with optional reminders"
+    - src: /assets/apps/home-base/shot-4.png
+      caption: "Accent colors, dark mode, text size"
+    - src: /assets/apps/home-base/shot-5.png
+      caption: "Export a backup you control"
   theme:
     bg: "#F7F3EC"
     surface: "#FCFAF6"
