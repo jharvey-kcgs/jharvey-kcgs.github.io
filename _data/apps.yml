@@ -31,10 +31,10 @@
 
 - slug: cooking-base
   name: Cooking Base
-  pitch: "TODO: one-line pitch"
+  pitch: "A private cookbook: import, scale, cook, and plan dinners. No account, no tracking."
   status: hidden       # change to "live" and add store_url on launch day
   store_url: ""
-  icon: ""
+  icon: /assets/apps/cooking-base/icon.png
 
 - slug: roster-mania
   name: Roster Mania
