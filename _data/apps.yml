@@ -3,9 +3,14 @@
 # status:
 #   live   -> card shown with a "Live" badge (add store_url)
 #   soon   -> card shown with a "Coming soon" badge
-#   hidden -> page exists but is NOT listed on the home page (use until launch day)
+#   hidden -> page exists but is NOT listed on the home page
 #
-# icon: path under /assets/apps/<slug>/ (leave blank to show a letter tile)
+# icon:        path under /assets/apps/<slug>/ (blank = letter tile)
+# platform / category / privacy_label: shown in the facts strip on the app page
+# screenshots: list of image paths under /assets/apps/<slug>/ (blank = no section)
+# theme:       colours taken from the app icon; font is optional
+#   bg, surface, border, text, muted, accent, on_accent
+#   font: family name + files under /assets/apps/<slug>/fonts/ (optional)
 # external_url: set only when the app's page lives somewhere else (Roster Mania)
 
 - slug: league-base
@@ -14,6 +19,24 @@
   status: live
   store_url: ""        # TODO: App Store link
   icon: /assets/apps/league-base/icon.png
+  platform: iPhone
+  category: Sports
+  privacy_label: Data Not Collected
+  privacy_note: "No account, no ads, no tracking. Your favorite team and theme stay on your device."
+  screenshots: []      # e.g. - /assets/apps/league-base/shot-1.png
+  theme:
+    bg: "#07111D"
+    surface: "#0F2237"
+    border: "#1E3550"
+    text: "#EAF0F7"
+    muted: "#93A4B8"
+    accent: "#FCBC58"
+    on_accent: "#07111D"
+    font:
+      family: Rajdhani
+      regular: /assets/apps/league-base/fonts/Rajdhani-Regular.ttf
+      semibold: /assets/apps/league-base/fonts/Rajdhani-SemiBold.ttf
+      bold: /assets/apps/league-base/fonts/Rajdhani-Bold.ttf
 
 - slug: media-base
   name: Media Base
@@ -35,6 +58,20 @@
   status: soon         # change to "live" and add store_url on launch day
   store_url: ""
   icon: /assets/apps/cooking-base/icon.png
+  platform: iPhone
+  category: Food & Drink
+  privacy_label: Data Not Collected
+  privacy_note: "No account, no ads, no tracking. Your recipes and meal plans never leave your device."
+  screenshots: []
+  theme:
+    bg: "#F3EBD8"
+    surface: "#FBF6EA"
+    border: "#DDD2B8"
+    text: "#1F1B16"
+    muted: "#6B6254"
+    accent: "#1F1B16"
+    on_accent: "#F3EBD8"
+    display_font: "Georgia, 'Times New Roman', serif"
 
 - slug: roster-mania
   name: Roster Mania

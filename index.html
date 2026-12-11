@@ -2,7 +2,7 @@
 layout: default
 title: Home
 ---
-<section class="hero">
+<section class="hero-home">
   <h1>Jaxon Harvey</h1>
   <p class="lede">TODO: short dev bio. Who you are, what you build, and what stack you work in (React Native, Expo, TypeScript, and so on).</p>
   <ul class="links">
@@ -12,7 +12,7 @@ title: Home
   </ul>
 </section>
 
-<h2>Apps</h2>
+<h2 class="section-title">Apps</h2>
 <div class="grid">
   {% for app in site.data.apps %}
     {% unless app.status == "hidden" %}
@@ -21,9 +21,9 @@ title: Home
       {% else %}
         {% capture href %}{{ '/' | append: app.slug | append: '/' | relative_url }}{% endcapture %}
       {% endif %}
-      <a class="card" href="{{ href }}">
+      <a class="card" href="{{ href }}"{% if app.theme.accent and app.theme.bg %} style="--card-accent: {% if app.theme.accent == app.theme.text %}{{ app.theme.muted }}{% else %}{{ app.theme.accent }}{% endif %};"{% endif %}>
         {% if app.icon != "" and app.icon %}
-          <img class="app-icon" src="{{ app.icon | relative_url }}" alt="" width="56" height="56">
+          <img class="app-icon" src="{{ app.icon | relative_url }}" alt="" width="60" height="60">
         {% else %}
           <div class="app-icon app-icon-fallback" aria-hidden="true">{{ app.name | slice: 0 }}</div>
         {% endif %}

@@ -2,26 +2,86 @@
 layout: default
 ---
 {% assign app = site.data.apps | where: "slug", page.app | first %}
-<section class="app-head">
-  {% if app.icon != "" and app.icon %}
-    <img class="app-icon" src="{{ app.icon | relative_url }}" alt="{{ app.name }} icon" width="96" height="96">
-  {% else %}
-    <div class="app-icon app-icon-fallback" aria-hidden="true">{{ app.name | slice: 0 }}</div>
-  {% endif %}
-  <div>
-    <h1>{{ app.name }}</h1>
-    <p class="pitch">{{ app.pitch }}</p>
-    {% if app.store_url != "" and app.store_url %}
-      <a class="button" href="{{ app.store_url }}">Get it on the App Store</a>
+{% assign base = '/' | append: app.slug | append: '/' %}
+{% assign full = false %}
+{% if page.hero == "full" %}{% assign full = true %}{% endif %}
+
+<section class="hero {% if full %}hero-full{% else %}hero-compact{% endif %}">
+  <div class="hero-inner">
+    {% if app.icon and app.icon != "" %}
+      <img class="hero-icon" src="{{ app.icon | relative_url }}" alt="{{ app.name }} app icon">
+    {% else %}
+      <div class="hero-icon hero-icon-fallback" aria-hidden="true">{{ app.name | slice: 0 }}</div>
     {% endif %}
+    <div class="hero-text">
+      {% if full %}<h1>{{ app.name }}</h1>{% else %}<p class="hero-name">{{ app.name }}</p>{% endif %}
+      {% if full %}<p class="tagline">{{ app.pitch }}</p>{% endif %}
+      {% if full %}
+      <div class="actions">
+        {% if app.store_url and app.store_url != "" %}
+          <a class="button" href="{{ app.store_url }}">Download on the App Store</a>
+        {% elsif app.status == "soon" %}
+          <span class="button button-disabled">Coming soon to the App Store</span>
+        {% endif %}
+      </div>
+      {% endif %}
+    </div>
   </div>
 </section>
 
+{% if full %}
+<dl class="facts">
+  {% if app.platform %}<div><dt>Available on</dt><dd>{{ app.platform }}</dd></div>{% endif %}
+  {% if app.category %}<div><dt>Category</dt><dd>{{ app.category }}</dd></div>{% endif %}
+  {% if app.privacy_label %}<div><dt>App Privacy</dt><dd>{{ app.privacy_label }}</dd></div>{% endif %}
+</dl>
+{% endif %}
+
 <nav class="app-nav" aria-label="{{ app.name }} pages">
-  <a href="{{ '/' | append: app.slug | append: '/' | relative_url }}">About</a>
-  <a href="{{ '/' | append: app.slug | append: '/privacy/' | relative_url }}">Privacy</a>
-  <a href="{{ '/' | append: app.slug | append: '/support/' | relative_url }}">Support</a>
+  {% assign h_about = base | relative_url %}
+  {% assign h_priv = base | append: 'privacy/' | relative_url %}
+  {% assign h_supp = base | append: 'support/' | relative_url %}
+  <a href="{{ h_about }}"{% if page.url == h_about %} class="active" aria-current="page"{% endif %}>About</a>
+  <a href="{{ h_priv }}"{% if page.url == h_priv %} class="active" aria-current="page"{% endif %}>Privacy</a>
+  <a href="{{ h_supp }}"{% if page.url == h_supp %} class="active" aria-current="page"{% endif %}>Support</a>
 </nav>
+
+{% if full %}
+  {% if page.intro %}<p class="intro">{{ page.intro }}</p>{% endif %}
+
+  {% if app.screenshots and app.screenshots.size > 0 %}
+  <section>
+    <h2>Screenshots</h2>
+    <ul class="shots">
+      {% for shot in app.screenshots %}
+        <li><img src="{{ shot | relative_url }}" alt="{{ app.name }} screenshot {{ forloop.index }}" loading="lazy"></li>
+      {% endfor %}
+    </ul>
+  </section>
+  {% endif %}
+
+  {% if page.features %}
+  <section>
+    <h2>What it does</h2>
+    <div class="features">
+      {% for f in page.features %}
+        <div class="feature">
+          <h3>{{ f.title }}</h3>
+          <p>{{ f.text }}</p>
+        </div>
+      {% endfor %}
+    </div>
+  </section>
+  {% endif %}
+
+  {% if app.privacy_note %}
+  <section class="callout">
+    <h2>Private by design</h2>
+    <p>{{ app.privacy_note }}</p>
+    <a class="link-arrow" href="{{ h_priv }}">Read the privacy policy &rarr;</a>
+  </section>
+  {% endif %}
+{% endif %}
 
 <article class="content">
   {{ content }}
