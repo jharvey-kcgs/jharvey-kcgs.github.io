@@ -7,7 +7,7 @@ title: Home
   <p class="lede">TODO: short dev bio. Who you are, what you build, and what stack you work in (React Native, Expo, TypeScript, and so on).</p>
   <ul class="links">
     <li><a href="https://github.com/jharvey-kcgs">GitHub</a></li>
-    <li><a href="#">LinkedIn</a></li><!-- TODO: add LinkedIn URL -->
+    <li><a href="https://www.linkedin.com/in/jaxonharvey/">LinkedIn</a></li>
     <li><a href="mailto:JHarvey.appdeveloper@gmail.com">Email</a></li>
   </ul>
 </section>
@@ -21,7 +21,7 @@ title: Home
       {% else %}
         {% capture href %}{{ '/' | append: app.slug | append: '/' | relative_url }}{% endcapture %}
       {% endif %}
-      <a class="card" href="{{ href }}"{% if app.theme.accent and app.theme.bg %} style="--card-accent: {% if app.theme.accent == app.theme.text %}{{ app.theme.muted }}{% else %}{{ app.theme.accent }}{% endif %};"{% endif %}>
+      <a class="card" href="{{ href }}"{% if app.theme.accent %} style="--card-accent: {{ app.card_accent | default: app.theme.accent }};"{% endif %}>
         {% if app.icon != "" and app.icon %}
           <img class="app-icon" src="{{ app.icon | relative_url }}" alt="" width="60" height="60">
         {% else %}

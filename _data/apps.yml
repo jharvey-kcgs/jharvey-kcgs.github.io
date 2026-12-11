@@ -63,10 +63,25 @@
 
 - slug: home-base
   name: Home Base
-  pitch: "TODO: one-line pitch"
+  pitch: "Events, tasks, habits, reminders, and thoughts on one private home screen."
   status: live
   store_url: "https://apps.apple.com/us/app/home-base-plans-habits/id6799312259"
-  icon: ""
+  icon: /assets/apps/home-base/icon.png
+  platform: iPhone & iPad
+  category: Productivity
+  privacy_label: Data Not Collected
+  privacy_note: "No account, no ads, no tracking, and no network connection. Everything stays on your device."
+  screenshots: []
+  theme:
+    bg: "#F7F3EC"
+    surface: "#FCFAF6"
+    border: "#E2DCCD"
+    text: "#2E2B26"
+    muted: "#6F6A5F"
+    accent: "#5D7351"
+    on_accent: "#FFFFFF"
+    display_font: "'Playfair Display', Georgia, 'Times New Roman', serif"
+  card_accent: "#8FA882"   # lighter sage so the card strip shows on the dark home page
 
 - slug: cooking-base
   name: Cooking Base
