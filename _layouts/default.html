@@ -26,7 +26,13 @@
   <meta name="twitter:card" content="summary">
   {% if t.bg %}<meta name="theme-color" content="{{ t.bg }}">{% else %}<meta name="theme-color" content="#0B0F1A">{% endif %}
   {% if page.noindex %}<meta name="robots" content="noindex">{% endif %}
-  {% if app.icon and app.icon != "" %}<link rel="icon" href="{{ app.icon | relative_url }}">{% endif %}
+  {% if app.icon and app.icon != "" %}
+  <link rel="icon" href="{{ app.icon | relative_url }}">
+  {% else %}
+  <link rel="icon" type="image/svg+xml" href="{{ '/assets/favicon.svg' | relative_url }}">
+  <link rel="icon" type="image/png" sizes="64x64" href="{{ '/assets/favicon.png' | relative_url }}">
+  <link rel="apple-touch-icon" href="{{ '/assets/apple-touch-icon.png' | relative_url }}">
+  {% endif %}
   {% if t.font.family %}
   <style>
     @font-face { font-family: "{{ t.font.family }}"; font-weight: 400; font-display: swap; src: url("{{ t.font.regular | relative_url }}") format("truetype"); }
