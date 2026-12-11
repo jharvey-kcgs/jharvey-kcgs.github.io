@@ -122,7 +122,19 @@
   privacy_label: Data Not Collected
   privacy_note: "No account, no ads, no tracking. Your recipes and meal plans never leave your device."
   card_accent: "#E8E0C8"   # accent used for this card on the dark home page
-  screenshots: []
+  screenshots:
+    - src: /assets/apps/cooking-base/shot-1.png
+      caption: "Your recipes, search, and favorites"
+    - src: /assets/apps/cooking-base/shot-2.png
+      caption: "Write, import from a link, Google Doc, or pasted text"
+    - src: /assets/apps/cooking-base/shot-6.png
+      caption: "Cook mode: big text, one step at a time"
+    - src: /assets/apps/cooking-base/shot-3.png
+      caption: "Plan two weeks of dinners"
+    - src: /assets/apps/cooking-base/shot-4.png
+      caption: "Standard or metric units, dark mode"
+    - src: /assets/apps/cooking-base/shot-5.png
+      caption: "Export and restore your own backup"
   theme:
     bg: "#F3EBD8"
     surface: "#FBF6EA"
