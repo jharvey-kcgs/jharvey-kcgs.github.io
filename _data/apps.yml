@@ -147,8 +147,8 @@
 
 - slug: roster-mania
   name: Roster Mania
-  pitch: "TODO: one-line pitch"
+  pitch: "Draft a roster from Worlds history, play a season, and try to win Worlds."
   status: soon
   store_url: ""
-  icon: ""
+  icon: /assets/apps/roster-mania/icon.png
   external_url: "https://jharvey-kcgs.github.io/Roster-Mania/"
