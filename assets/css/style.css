@@ -120,6 +120,9 @@ h2.section-title { margin: 3rem 0 1rem; font-size: 1.5rem; }
 .button:hover { filter: brightness(1.08); }
 .button-disabled { background: transparent; color: var(--accent); border-color: var(--accent); cursor: default; }
 .button-disabled:hover { filter: none; }
+.actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; }
+.source-link { color: var(--muted); font-size: .95rem; text-decoration: none; border-bottom: 1px solid var(--border); padding-bottom: 1px; }
+.source-link:hover { color: var(--accent); border-bottom-color: var(--accent); }
 
 /* ---------- Facts strip ---------- */
 .facts {

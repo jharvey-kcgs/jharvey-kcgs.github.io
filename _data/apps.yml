@@ -15,6 +15,7 @@
 # external_url: set only when the app's page lives somewhere else (Roster Mania)
 
 - slug: league-base
+  repo_url: "https://github.com/jharvey-kcgs/League-Base"
   name: League Base
   pitch: "Rosters, brackets, and Worlds for every League of Legends esports region."
   status: live
@@ -48,6 +49,7 @@
       bold: /assets/apps/league-base/fonts/Rajdhani-Bold.ttf
 
 - slug: media-base
+  repo_url: "https://github.com/jharvey-kcgs/Media-Base"
   name: Media Base
   pitch: "Catalog your books, movies, TV, anime, vinyl, and board games in one place."
   status: live
@@ -80,6 +82,7 @@
     display_font: "'JetBrains Mono', ui-monospace, 'SF Mono', Menlo, Consolas, monospace"
 
 - slug: home-base
+  repo_url: "https://github.com/jharvey-kcgs/Home-Base"
   name: Home Base
   pitch: "Events, tasks, habits, reminders, and thoughts on one private home screen."
   status: live
@@ -112,6 +115,7 @@
   card_accent: "#8FA882"   # lighter sage so the card strip shows on the dark home page
 
 - slug: cooking-base
+  repo_url: "https://github.com/jharvey-kcgs/Cooking-Base"
   name: Cooking Base
   pitch: "A private cookbook: import, scale, cook, and plan dinners. No account, no tracking."
   status: soon         # change to "live" and add store_url on launch day

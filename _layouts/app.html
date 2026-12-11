@@ -23,6 +23,9 @@ layout: default
         {% elsif app.status == "soon" %}
           <span class="button button-disabled">Coming soon to the App Store</span>
         {% endif %}
+        {% if app.repo_url and app.status == "live" %}
+          <a class="source-link" href="{{ app.repo_url }}" rel="noopener">View source on GitHub &rarr;</a>
+        {% endif %}
       </div>
       {% endif %}
     </div>
