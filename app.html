@@ -1,0 +1,28 @@
+---
+layout: default
+---
+{% assign app = site.data.apps | where: "slug", page.app | first %}
+<section class="app-head">
+  {% if app.icon != "" and app.icon %}
+    <img class="app-icon" src="{{ app.icon | relative_url }}" alt="{{ app.name }} icon" width="96" height="96">
+  {% else %}
+    <div class="app-icon app-icon-fallback" aria-hidden="true">{{ app.name | slice: 0 }}</div>
+  {% endif %}
+  <div>
+    <h1>{{ app.name }}</h1>
+    <p class="pitch">{{ app.pitch }}</p>
+    {% if app.store_url != "" and app.store_url %}
+      <a class="button" href="{{ app.store_url }}">Get it on the App Store</a>
+    {% endif %}
+  </div>
+</section>
+
+<nav class="app-nav" aria-label="{{ app.name }} pages">
+  <a href="{{ '/' | append: app.slug | append: '/' | relative_url }}">About</a>
+  <a href="{{ '/' | append: app.slug | append: '/privacy/' | relative_url }}">Privacy</a>
+  <a href="{{ '/' | append: app.slug | append: '/support/' | relative_url }}">Support</a>
+</nav>
+
+<article class="content">
+  {{ content }}
+</article>

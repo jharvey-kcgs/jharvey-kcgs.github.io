@@ -1,0 +1,10 @@
+title: "Jaxon's Apps"
+description: "Mobile apps and projects by Jaxon Harvey."
+url: "https://jharvey-kcgs.github.io"
+baseurl: ""
+
+# Files Jekyll should not publish as pages
+exclude:
+  - README.md
+  - LICENSE
+  - .gitignore

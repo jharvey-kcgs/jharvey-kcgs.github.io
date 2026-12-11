@@ -1,0 +1,45 @@
+# One entry per app. The home page cards and every app page read from this file.
+#
+# status:
+#   live   -> card shown with a "Live" badge (add store_url)
+#   soon   -> card shown with a "Coming soon" badge
+#   hidden -> page exists but is NOT listed on the home page (use until launch day)
+#
+# icon: path under /assets/apps/<slug>/ (leave blank to show a letter tile)
+# external_url: set only when the app's page lives somewhere else (Roster Mania)
+
+- slug: league-base
+  name: League Base
+  pitch: "TODO: one-line pitch"
+  status: live
+  store_url: ""        # TODO: App Store link
+  icon: ""             # e.g. /assets/apps/league-base/icon.png
+
+- slug: media-base
+  name: Media Base
+  pitch: "TODO: one-line pitch"
+  status: live
+  store_url: ""        # TODO: App Store link
+  icon: ""
+
+- slug: home-base
+  name: Home Base
+  pitch: "TODO: one-line pitch"
+  status: live
+  store_url: ""        # TODO: App Store link
+  icon: ""
+
+- slug: cooking-base
+  name: Cooking Base
+  pitch: "TODO: one-line pitch"
+  status: hidden       # change to "live" and add store_url on launch day
+  store_url: ""
+  icon: ""
+
+- slug: roster-mania
+  name: Roster Mania
+  pitch: "TODO: one-line pitch"
+  status: soon
+  store_url: ""
+  icon: ""
+  external_url: "https://jharvey-kcgs.github.io/Roster-Mania/"

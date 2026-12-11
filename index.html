@@ -1,0 +1,36 @@
+---
+layout: default
+title: Home
+---
+<section class="hero">
+  <h1>Jaxon Harvey</h1>
+  <p class="lede">TODO: short dev bio. Who you are, what you build, and what stack you work in (React Native, Expo, TypeScript, and so on).</p>
+  <ul class="links">
+    <li><a href="https://github.com/jharvey-kcgs">GitHub</a></li>
+    <li><a href="#">LinkedIn</a></li><!-- TODO: add LinkedIn URL -->
+    <li><a href="mailto:JHarvey.appdeveloper@gmail.com">Email</a></li>
+  </ul>
+</section>
+
+<h2>Apps</h2>
+<div class="grid">
+  {% for app in site.data.apps %}
+    {% unless app.status == "hidden" %}
+      {% if app.external_url %}
+        {% assign href = app.external_url %}
+      {% else %}
+        {% capture href %}{{ '/' | append: app.slug | append: '/' | relative_url }}{% endcapture %}
+      {% endif %}
+      <a class="card" href="{{ href }}">
+        {% if app.icon != "" and app.icon %}
+          <img class="app-icon" src="{{ app.icon | relative_url }}" alt="" width="56" height="56">
+        {% else %}
+          <div class="app-icon app-icon-fallback" aria-hidden="true">{{ app.name | slice: 0 }}</div>
+        {% endif %}
+        <h3>{{ app.name }}</h3>
+        <p>{{ app.pitch }}</p>
+        <span class="badge">{% if app.status == "live" %}Live{% else %}Coming soon{% endif %}</span>
+      </a>
+    {% endunless %}
+  {% endfor %}
+</div>
