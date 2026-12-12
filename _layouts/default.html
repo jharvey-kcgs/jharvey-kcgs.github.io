@@ -14,7 +14,7 @@
   {% elsif page.title and page.title != "Home" %}
     {% assign page_title = page.title | append: " | " | append: site.title %}
   {% else %}
-    {% assign page_title = site.title %}
+    {% assign page_title = "Jaxon Harvey | iOS Apps" %}
   {% endif %}
   <title>{{ page_title }}</title>
   <meta name="description" content="{{ page_desc }}">
@@ -22,8 +22,15 @@
   <meta property="og:title" content="{{ page_title }}">
   <meta property="og:description" content="{{ page_desc }}">
   <meta property="og:url" content="{{ page.url | absolute_url }}">
-  {% if app.icon and app.icon != "" %}<meta property="og:image" content="{{ app.icon | absolute_url }}">{% endif %}
+  {% if app.icon and app.icon != "" %}
+  <meta property="og:image" content="{{ app.icon | absolute_url }}">
   <meta name="twitter:card" content="summary">
+  {% else %}
+  <meta property="og:image" content="{{ '/assets/og-image.png' | absolute_url }}">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  {% endif %}
   {% if t.bg %}<meta name="theme-color" content="{{ t.bg }}">{% else %}<meta name="theme-color" content="#0B0F1A">{% endif %}
   {% if page.noindex %}<meta name="robots" content="noindex">{% endif %}
   {% if app.icon and app.icon != "" %}
