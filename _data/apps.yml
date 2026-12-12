@@ -118,8 +118,8 @@
   repo_url: "https://github.com/jharvey-kcgs/Cooking-Base"
   name: Cooking Base
   pitch: "A private cookbook: import, scale, cook, and plan dinners. No account, no tracking."
-  status: soon         # change to "live" and add store_url on launch day
-  store_url: ""
+  status: live
+  store_url: "https://apps.apple.com/us/app/my-cooking-base/id6839050647"
   icon: /assets/apps/cooking-base/icon.png
   platform: iPhone
   category: Food & Drink
