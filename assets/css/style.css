@@ -184,3 +184,5 @@ section h2 { font-size: 1.6rem; margin: 2.6rem 0 1rem; }
 
 /* Light chip so a dark logo (BoardGameGeek) stays legible on dark themes */
 .content img.bgg { background: #f4f4f6; padding: 12px 18px; border-radius: 12px; width: 210px; height: auto; display: inline-block; }
+
+.hero-home .lede + .lede { margin-top: 14px; }
